@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f1f1f1;
+    }
+    header {
+      background-color: #000;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    .form-box {
+      max-width: 400px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    .quote {
+      text-align: center;
+      color: #555;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    button {
+      margin-top: 20px;
+      background: #000;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+  </style>
+  <script>
+    function toggleSpecialization() {
+      const course = document.getElementById("course").value;
+      const specBox = document.getElementById("specialization-box");
+      if (course === "Computer Science") {
+        specBox.style.display = "block";
+      } else {
+        specBox.style.display = "none";
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Welcome to My Portal</h1>
+    <p class="quote">Connecting minds. Building futures.</p>
+  </header>
+
+  <div class="form-box">
+    <form action="/submit" method="POST">
+      <label>Name:</label>
+      <input type="text" name="name" required>
+
+      <label>Email:</label>
+      <input type="email" name="email" required>
+
+      <label>Age:</label>
+      <input type="number" name="age" required>
+
+      <label>Phone Number:</label>
+      <input type="tel" name="phone" required>
+
+      <label>Course:</label>
+      <select name="course" id="course" onchange="toggleSpecialization()" required>
+        <option value="">--Select--</option>
+        <option value="Computer Science">Computer Science</option>
+        <option value="Commerce">Commerce</option>
+        <option value="Arts">Arts</option>
+      </select>
+      <div id="specialization-box" style="display: none;">
+  <label>Specialization:</label>
+  <input type="text" name="specialization">
+</div>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</body>
+</html>
